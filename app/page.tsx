@@ -8,12 +8,11 @@ import {
   Star,
 } from "lucide-react";
 import { siteConfig } from "@/lib/config";
-import { SERVICES, PRICING_NOTE } from "@/data/tarifs";
+import { HomePricingShowcase } from "@/components/HomePricingShowcase";
 import { GALLERY_ITEMS } from "@/data/galerie";
 import { PRESENTATION_COPY, REVIEWS } from "@/data/infos";
 
 export default function HomePage() {
-  const featuredServices = SERVICES.filter((service) => service.featured);
   const previewGallery = GALLERY_ITEMS.slice(0, 4);
 
   return (
@@ -26,47 +25,60 @@ export default function HomePage() {
         />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold)]/40 bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-gold)]">
-              <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>{siteConfig.roleBadge}</span>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-8">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold)]/40 bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-gold)]">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span>{siteConfig.roleBadge}</span>
+              </div>
+
+              <h1 className="font-serif text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
+                {siteConfig.tagline}
+              </h1>
+
+              <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+                {PRESENTATION_COPY.paragraphs[0]}
+              </p>
+
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-gold)] px-6 py-3.5 text-sm font-semibold text-[#0A0A0A] transition hover:opacity-90"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Réserver sur WhatsApp</span>
+                </a>
+
+                <Link
+                  href="/tarifs"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-gold)]"
+                >
+                  <span>Voir les tarifs</span>
+                  <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
+                </Link>
+              </div>
+
+              <p className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] sm:text-sm">
+                <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
+                <span>
+                  Déplacement inclus partout en {siteConfig.areaLabel} (
+                  {siteConfig.departments.join(" · ")})
+                </span>
+              </p>
             </div>
 
-            <h1 className="font-serif text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
-              {siteConfig.tagline}
-            </h1>
-
-            <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              {PRESENTATION_COPY.paragraphs[0]}
-            </p>
-
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <a
-                href={siteConfig.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-gold)] px-6 py-3.5 text-sm font-semibold text-[#0A0A0A] transition hover:opacity-90"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Réserver sur WhatsApp</span>
-              </a>
-
-              <Link
-                href="/tarifs"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-gold)]"
-              >
-                <span>Voir les tarifs</span>
-                <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
-              </Link>
+            {/* Visuel Logo */}
+            <div className="flex justify-center lg:col-span-4 lg:justify-end">
+              <div className="relative h-56 w-56 overflow-hidden rounded-full border-2 border-[var(--accent-gold)]/60 bg-[#0A0A0A] shadow-2xl sm:h-64 sm:w-64">
+                <img
+                  src="/images/logo-barber-moo-loujdi.jpg"
+                  alt="Logo Barber Moo Loujdi avec couronne et ciseaux"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
-
-            <p className="flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] sm:text-sm">
-              <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
-              <span>
-                Déplacement inclus partout en {siteConfig.areaLabel} (
-                {siteConfig.departments.join(" · ")})
-              </span>
-            </p>
           </div>
         </div>
       </section>
@@ -119,66 +131,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Aperçu des Prestations Phares */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-wider text-[var(--accent-gold)] uppercase">
-              Prestations &amp; tarifs
-            </p>
-            <h2 className="font-serif text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-              Les formules incontournables
-            </h2>
-          </div>
-          <Link
-            href="/tarifs"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-gold)] hover:underline"
-          >
-            <span>Voir toutes les prestations (5)</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {featuredServices.map((service) => (
-            <article
-              key={service.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--accent-gold)]/70"
-            >
-              <div className="space-y-3">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">
-                    {service.name}
-                  </h3>
-                  <span className="font-serif text-2xl font-bold text-[var(--accent-gold)]">
-                    {service.price} €
-                  </span>
-                </div>
-                <p className="text-xs font-medium text-[var(--text-secondary)]">
-                  Durée estimée : {service.duration}
-                </p>
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {service.description}
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-                <a
-                  href={siteConfig.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-gold)] hover:underline"
-                >
-                  <span>Réserver cette prestation</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="mt-4 text-xs text-[var(--text-secondary)]">{PRICING_NOTE}</p>
-      </section>
+      {/* 3. Tarifs dynamiques */}
+      <HomePricingShowcase />
 
       {/* 4. Aperçu Galerie */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6">

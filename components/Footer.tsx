@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/config";
+import { CurrentYear } from "@/components/CurrentYear";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -22,8 +23,6 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] pb-24 pt-12 md:pb-12">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
@@ -109,7 +108,7 @@ export function Footer() {
 
       <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-[var(--border-subtle)] px-4 pt-6 text-xs text-[var(--text-secondary)] sm:flex-row sm:px-6">
         <p>
-          © {currentYear} {siteConfig.brandName}. Tous droits réservés.
+          © <CurrentYear /> {siteConfig.brandName}. Tous droits réservés.
         </p>
         <p>Coiffure à domicile — {siteConfig.areaLabel}</p>
       </div>

@@ -17,13 +17,20 @@ export function Navbar() {
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="flex flex-col leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)]"
+          className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)]"
         >
-          <span className="font-serif text-lg font-bold tracking-wide text-[var(--text-primary)] sm:text-xl">
-            {siteConfig.brandName}
-          </span>
-          <span className="text-[11px] font-medium tracking-wider text-[var(--accent-gold)] uppercase">
-            {siteConfig.areaLabel}
+          <img
+            src="/images/logo-barber-moo-loujdi.jpg"
+            alt="Logo Barber Moo Loujdi"
+            className="h-10 w-10 rounded-full border border-[var(--accent-gold)]/60 object-cover"
+          />
+          <span className="flex flex-col leading-tight">
+            <span className="font-serif text-lg font-bold tracking-wide text-[var(--text-primary)] sm:text-xl">
+              {siteConfig.brandName}
+            </span>
+            <span className="text-[11px] font-medium tracking-wider text-[var(--accent-gold)] uppercase">
+              {siteConfig.areaLabel}
+            </span>
           </span>
         </Link>
 
