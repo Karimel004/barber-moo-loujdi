@@ -21,12 +21,38 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const siteTitle = `${siteConfig.brandName} — ${siteConfig.tagline}`;
+const siteDescription = `${siteConfig.roleBadge}. Coiffure et barbe à domicile partout en ${siteConfig.areaLabel} (${siteConfig.departments.join(", ")}). Déplacement inclus.`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://barber-moo-loujdi.vercel.app"),
   title: {
-    default: `${siteConfig.brandName} — ${siteConfig.tagline}`,
+    default: siteTitle,
     template: `%s | ${siteConfig.brandName}`,
   },
-  description: `${siteConfig.roleBadge}. Coiffure et barbe à domicile partout en ${siteConfig.areaLabel} (${siteConfig.departments.join(", ")}). Déplacement inclus.`,
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: "https://barber-moo-loujdi.vercel.app",
+    siteName: siteConfig.brandName,
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/images/logo-barber-moo-loujdi.jpg",
+        width: 1200,
+        height: 1200,
+        alt: `Logo ${siteConfig.brandName}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/images/logo-barber-moo-loujdi.jpg"],
+  },
 };
 
 export default function RootLayout({
