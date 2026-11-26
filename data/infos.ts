@@ -9,7 +9,7 @@ export interface ReviewItem {
 export const PRESENTATION_COPY = {
   headline: "Chez vous, le style vient à vous.",
   paragraphs: [
-    "Coiffeur d'artistes et de rappeurs marocains, Barber Moo Loujdi met son savoir-faire et son exigence de précision au service de votre style, directement à votre domicile.",
+    "Barber Moo Loujdi met son savoir-faire et son exigence de précision au service de votre style, directement à votre domicile.",
     "Habitué aux exigences de l'image, des clips et de la scène, il transpose l'expérience d'un barbershop privé dans votre salon : dégradés millimétrés, taille de barbe structurée, coupes enfants ou colorations, le tout réalisé avec du matériel professionnel et le même souci du détail qu'en coulisses.",
     "Une prestation VIP, simple et transparente : déplacement inclus et tarifs uniques partout en Île-de-France (75, 77, 78, 91, 92, 93, 94, 95).",
   ],
