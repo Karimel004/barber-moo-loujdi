@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: "/images/logo-barber-moo-loujdi.jpg",
+        url: "/images/og-preview.jpg",
         width: 1200,
-        height: 1200,
-        alt: `Logo ${siteConfig.brandName}`,
+        height: 630,
+        alt: `${siteConfig.brandName} — ${siteConfig.tagline}`,
       },
     ],
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/images/logo-barber-moo-loujdi.jpg"],
+    images: ["/images/og-preview.jpg"],
   },
 };
 
