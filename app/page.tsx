@@ -69,9 +69,9 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Visuel Logo */}
-            <div className="flex justify-center lg:col-span-4 lg:justify-end">
-              <div className="relative h-36 w-36 overflow-hidden rounded-full border-2 border-[var(--accent-gold)]/60 bg-[#0A0A0A] shadow-2xl sm:h-56 sm:w-56 lg:h-64 lg:w-64">
+            {/* Visuel Logo : masqué sur mobile, visible à partir de lg */}
+            <div className="hidden justify-center lg:col-span-4 lg:flex lg:justify-end">
+              <div className="relative h-64 w-64 overflow-hidden rounded-full border-2 border-[var(--accent-gold)]/60 bg-[#0A0A0A] shadow-2xl">
                 <img
                   src="/images/logo-barber-moo-loujdi.jpg"
                   alt="Logo Barber Moo Loujdi avec couronne et ciseaux"
