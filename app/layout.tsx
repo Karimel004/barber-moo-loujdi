@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MobileContactBar } from "@/components/MobileContactBar";
 import { siteConfig } from "@/lib/config";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -72,6 +73,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <MobileContactBar />
+          <ScrollToTopButton />
         </ThemeProvider>
       </body>
     </html>

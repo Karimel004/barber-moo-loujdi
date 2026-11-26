@@ -11,12 +11,19 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
+  const handleNavClick = (href: string) => {
+    setMobileOpen(false);
+    if (pathname === href) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => handleNavClick("/")}
           className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-gold)]"
         >
           <img
@@ -42,6 +49,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => handleNavClick(item.href)}
                 className={`text-sm font-medium transition ${
                   isActive
                     ? "text-[var(--accent-gold)]"
@@ -90,7 +98,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => handleNavClick(item.href)}
                   className={`rounded-lg px-3 py-2 text-base font-medium transition ${
                     isActive
                       ? "bg-[var(--bg-surface)] text-[var(--accent-gold)]"
